@@ -1,10 +1,10 @@
 import type { ChallengeData } from '@rctf/db'
 import { createDefaultFlag } from '../providers/flags'
+import { regexFlagConfigSchema } from '../providers/flags/regex'
 
 type ChallengeMetadata = {
   name: string
   description: string
-  flag: string
   points: number
   hidden: boolean
   releaseTime: string | null
@@ -38,6 +38,43 @@ const requiredBoolean = (
     throw new Error(`${filePath}: ${field} must be a boolean`)
   }
   return value
+}
+
+const parseFlag = (
+  value: unknown,
+  filePath: string
+): ChallengeData['flags'][number] => {
+  if (typeof value === 'string') {
+    if (value.length === 0) {
+      throw new Error(`${filePath}: flag must be a non-empty string`)
+    }
+    return createDefaultFlag(value)
+  }
+
+  if (!isRecord(value)) {
+    throw new Error(
+      `${filePath}: flag must be a string or a regex object with pattern and caseSensitive`
+    )
+  }
+
+  const pattern = requiredString(value.pattern, 'flag.pattern', filePath)
+  const caseSensitive = requiredBoolean(
+    value.caseSensitive,
+    'flag.caseSensitive',
+    filePath
+  )
+  const config = {
+    pattern,
+    flags: caseSensitive ? '' : 'i',
+  }
+  const result = regexFlagConfigSchema.safeParse(config)
+  if (!result.success) {
+    throw new Error(
+      `${filePath}: flag.pattern must be a valid regular expression`
+    )
+  }
+
+  return { provider: 'flags/regex', config: result.data }
 }
 
 const parseLocalReleaseTime = (
@@ -90,7 +127,7 @@ export const parseChallengeMetadata = (
 
   const name = requiredString(value.name, 'name', filePath)
   const description = requiredString(value.description, 'description', filePath)
-  const flag = requiredString(value.flag, 'flag', filePath)
+  const flags = parseFlag(value.flag, filePath)
   const points = value.points
   if (
     typeof points !== 'number' ||
@@ -106,7 +143,6 @@ export const parseChallengeMetadata = (
   const metadata: ChallengeMetadata = {
     name,
     description,
-    flag,
     points,
     hidden,
     releaseTime,
@@ -118,7 +154,7 @@ export const parseChallengeMetadata = (
       name: metadata.name,
       description: metadata.description,
       category,
-      flags: [createDefaultFlag(metadata.flag)],
+      flags: [flags],
       points: { min: metadata.points, max: metadata.points },
       hidden: metadata.hidden,
       releaseTime: metadata.releaseTime,

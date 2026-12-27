@@ -1,5 +1,15 @@
 import { describe, expect, test } from 'bun:test'
+import type { DatabaseClient } from '@rctf/db'
+import RegexFlagProvider from '../../../../apps/api/src/providers/flags/regex'
+import { FlagVerifyStatus } from '../../../../apps/api/src/providers/flags/base'
 import { parseChallengeMetadata } from '../../../../apps/api/src/services/gitops-metadata'
+
+const regexProvider = new RegexFlagProvider()
+const flagContext = {
+  db: {} as DatabaseClient,
+  teamId: 'test-team',
+  challengeId: 'test-challenge',
+}
 
 describe('parseChallengeMetadata', () => {
   test('maps the supported fields and fixes both score bounds to points', () => {
@@ -59,6 +69,63 @@ describe('parseChallengeMetadata', () => {
     expect(parsed.data).not.toHaveProperty('tags')
   })
 
+  test('supports case-insensitive regex flags that match within a submission', async () => {
+    const parsed = parseChallengeMetadata(
+      {
+        name: 'Capital',
+        description: 'Name the capital.',
+        flag: { pattern: 'Oslo', caseSensitive: false },
+        hidden: false,
+        releaseTime: null,
+        points: 100,
+      },
+      'misc',
+      'misc/capital/chall.json'
+    )
+    const flag = parsed.data.flags![0]!
+
+    expect(flag).toEqual({
+      provider: 'flags/regex',
+      config: { pattern: 'Oslo', flags: 'i' },
+    })
+    expect(
+      (
+        await regexProvider.verify(
+          flag.config,
+          'Norwegian Capital Oslo',
+          flagContext
+        )
+      ).status
+    ).toBe(FlagVerifyStatus.ACCEPTED)
+    expect(
+      (await regexProvider.verify(flag.config, 'oslo', flagContext)).status
+    ).toBe(FlagVerifyStatus.ACCEPTED)
+    expect(
+      (await regexProvider.verify(flag.config, 'Stockholm', flagContext)).status
+    ).toBe(FlagVerifyStatus.REJECTED)
+  })
+
+  test('respects caseSensitive for regex flags', async () => {
+    const parsed = parseChallengeMetadata(
+      {
+        name: 'Capital',
+        description: 'Name the capital.',
+        flag: { pattern: 'Oslo', caseSensitive: true },
+        hidden: false,
+        releaseTime: null,
+        points: 100,
+      },
+      'misc',
+      'misc/capital/chall.json'
+    )
+    const flag = parsed.data.flags![0]!
+
+    expect(flag.config).toEqual({ pattern: 'Oslo', flags: '' })
+    expect(
+      (await regexProvider.verify(flag.config, 'oslo', flagContext)).status
+    ).toBe(FlagVerifyStatus.REJECTED)
+  })
+
   test('rejects invalid scores', () => {
     expect(() =>
       parseChallengeMetadata(
@@ -74,6 +141,23 @@ describe('parseChallengeMetadata', () => {
         'misc/survey/chall.json'
       )
     ).toThrow('points must be a non-negative integer')
+  })
+
+  test('rejects invalid regex flags', () => {
+    expect(() =>
+      parseChallengeMetadata(
+        {
+          name: 'Invalid Regex',
+          description: 'Invalid pattern.',
+          flag: { pattern: '[', caseSensitive: true },
+          hidden: false,
+          releaseTime: null,
+          points: 100,
+        },
+        'misc',
+        'misc/invalid-regex/chall.json'
+      )
+    ).toThrow('flag.pattern must be a valid regular expression')
   })
 
   test('rejects invalid release time formats and dates', () => {
