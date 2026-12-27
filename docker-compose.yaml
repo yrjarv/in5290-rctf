@@ -6,6 +6,9 @@ services:
     ports:
       - "80:80"
       - "443:443"
+    environment:
+      HTTPS_METHOD: redirect
+      HSTS: "max-age=31536000; includeSubDomains"
     volumes:
       - /var/run/docker.sock:/tmp/docker.sock:ro
       - nginx_certs:/etc/nginx/certs:ro
@@ -54,6 +57,7 @@ services:
       VIRTUAL_PORT: "80"
       LETSENCRYPT_HOST: ${RCTF_DOMAIN}
       LETSENCRYPT_EMAIL: ${LE_EMAIL}
+      HTTPS_METHOD: redirect
     volumes:
       - ./rctf.d:/app/rctf.d
       - ./.data/uploads:/app/uploads

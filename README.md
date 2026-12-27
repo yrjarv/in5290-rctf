@@ -7,3 +7,5 @@
 
 1. Clone repo
 2. Change values in `.env` that need to be changed
+
+`RCTF_TOKEN_KEY` can be generated with `openssl rand -base64 32`
