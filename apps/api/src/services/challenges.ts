@@ -403,7 +403,6 @@ const defaultChallengeData: ChallengeData = {
   name: '',
   description: '',
   category: '',
-  author: '',
   files: [],
   points: { min: 0, max: 0 },
   flags: [],

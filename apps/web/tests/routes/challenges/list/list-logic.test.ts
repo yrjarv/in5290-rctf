@@ -15,7 +15,6 @@ function makeChallenge(
     name: overrides.id,
     description: '',
     category: 'misc',
-    author: 'author',
     files: [],
     points: 100,
     solves: 0,
@@ -178,19 +177,16 @@ describe('filterChallenges', () => {
       id: '1',
       name: 'Baby Rev',
       category: 'reverse',
-      author: 'alice',
     }),
     makeChallenge({
       id: '2',
       name: 'Web Warmup',
       category: 'web',
-      author: 'bob',
     }),
     makeChallenge({
       id: '3',
       name: 'Crypto Chaos',
       category: 'crypto',
-      author: 'carol',
     }),
   ]
 
@@ -212,14 +208,6 @@ describe('filterChallenges', () => {
     expect(result.map(challenge => challenge.id)).toEqual(['2'])
   })
 
-  test('matches on author', () => {
-    const result = filterChallenges(challenges, {
-      query: 'carol',
-      hideSolved: false,
-      solvedIds: new Set(),
-    })
-    expect(result.map(challenge => challenge.id)).toEqual(['3'])
-  })
 
   test('treats whitespace-only queries as no query', () => {
     const result = filterChallenges(challenges, {

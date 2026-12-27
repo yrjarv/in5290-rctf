@@ -142,7 +142,6 @@ export type DecayChallengeData = {
   name: string
   description: string
   category: string
-  author: string
   flag: string
   points: { min: number; max: number }
   tiebreakEligible?: boolean
@@ -193,7 +192,6 @@ export const createDynamicChallenge = async (
     name: overrides?.name ?? id,
     description: overrides?.description ?? '',
     category: overrides?.category ?? 'dynamic',
-    author: overrides?.author ?? 'test',
     flags:
       overrides?.flag !== undefined && overrides.flag !== ''
         ? [{ provider: 'flags/static', config: { flag: overrides.flag } }]

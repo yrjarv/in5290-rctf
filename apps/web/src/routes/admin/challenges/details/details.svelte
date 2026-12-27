@@ -244,7 +244,6 @@
       <header-info>
         <h1>{heading}</h1>
         <header-meta>
-          <span>by {editor.form.author || 'Unknown'}</span>
           {#if categoryConfig}
             <category-pill data-category-color={categoryConfig.color}>
               <categoryConfig.icon />

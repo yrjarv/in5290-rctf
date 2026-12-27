@@ -53,7 +53,6 @@ const dynamicData = (
   name: 'dyn-' + crypto.randomUUID(),
   description: '',
   category: 'dynamic',
-  author: 'test',
   files: [],
   flags: [],
   tiebreakEligible: true,
@@ -91,7 +90,6 @@ const createDecayChallenge = async (
       name: 'decay-' + crypto.randomUUID(),
       description: '',
       category: 'decay',
-      author: 'test',
       files: [],
       flags: [
         {

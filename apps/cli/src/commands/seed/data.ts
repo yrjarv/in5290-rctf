@@ -265,7 +265,6 @@ const makeChallenge = (
     name: id,
     description: '',
     category: '',
-    author: 'seed',
     files: [],
     points: { min: 0, max: 500 },
     flags: [],

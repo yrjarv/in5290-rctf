@@ -381,7 +381,6 @@ challenges:
   - category: misc
     name: pwnable document fabricator
     releaseTime: '2026-06-28T08:00:00Z'
-    author: SekaiCTF
     description: |
       yep it's another web challenge.
     attachments:

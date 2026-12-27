@@ -40,7 +40,6 @@ Each challenge should include the following:
 | **Description** | Context and necessary information for the challenge. Descriptions are often themed and playful. | Required |
 | **Hints** | Usually released during the event when an unsolved challenge needs clarification. See [Hint policy](/meta/running-a-successful-ctf/during-ctf#hint-policy). | Optional, uncommon |
 | **Category** | The category that best matches the main technique. | Required |
-| **Author** | The challenge author. Meta challenges, such as survey or sanity checks, should be authored by "Team" or some other umbrella name. | Optional, common |
 | **Tags** | Extra labels for bounties, challenge series, or secondary categories. | Optional, common |
 | **Difficulty** | A rough rating. Because difficulty is subjective, many events omit it. | Optional, uncommon |
 | **Flag** | The solution in the established format. | Required |

@@ -111,7 +111,6 @@ describe('Integrations - CTFtime Leaderboard With Data', () => {
       name: 'Integration Challenge',
       description: 'Test',
       category: 'test',
-      author: 'Test',
       flag,
       points: { min: 100, max: 500 },
       tiebreakEligible: true,

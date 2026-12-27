@@ -133,7 +133,6 @@
   let touched = $state({
     name: false,
     category: false,
-    author: false,
     description: false,
     flag: false,
   })
@@ -355,21 +354,6 @@
                     {@render fieldError('category')}
                   </form-field>
                 </field-grid>
-
-                <form-field data-invalid={showError('author') ? '' : undefined}>
-                  <field-label>Author<req>*</req></field-label>
-                  <Input
-                    type="text"
-                    placeholder="Challenge author"
-                    value={form.author}
-                    {disabled}
-                    aria-invalid={showError('author')}
-                    oninput={e =>
-                      onFieldChange('author', e.currentTarget.value)}
-                    onblur={() => (touched.author = true)}
-                  />
-                  {@render fieldError('author')}
-                </form-field>
 
                 <form-field>
                   <field-label>Tags</field-label>

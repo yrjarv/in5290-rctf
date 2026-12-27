@@ -35,7 +35,6 @@ const dynamicData = (secret = SECRET): ChallengeData => ({
   name: 'dyn-' + crypto.randomUUID(),
   description: '',
   category: 'dynamic',
-  author: 'test',
   files: [],
   flags: [],
   tiebreakEligible: true,

@@ -234,7 +234,6 @@ describe('full-user service', () => {
         name: crypto.randomUUID(),
         description: '',
         category: 'dynamic',
-        author: 'test',
         files: [],
         flags: [],
         tiebreakEligible: true,

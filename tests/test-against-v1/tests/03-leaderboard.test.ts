@@ -139,7 +139,6 @@ describe('Leaderboard - With Test Data', () => {
       name: 'Leaderboard Test Challenge',
       description: 'Test challenge for leaderboard',
       category: 'test',
-      author: 'Test',
       flag,
       points: { min: 100, max: 500 },
       tiebreakEligible: true,

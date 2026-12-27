@@ -26,7 +26,6 @@
   <header-main>
     <h2>{challenge.name}</h2>
     <header-meta>
-      <span data-slot="author">by {challenge.author}</span>
       <meta-separator aria-hidden="true">·</meta-separator>
       <chip-row>
         <category-chip data-category-color={config.color}>
@@ -110,10 +109,6 @@
     @media (width >= 40rem) {
       display: inline;
     }
-  }
-
-  [data-slot='author'] {
-    flex-shrink: 0;
   }
 
   chip-row {

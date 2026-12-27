@@ -65,7 +65,6 @@ describe('challenges service', () => {
             name: 'Test Challenge',
             description: 'A test challenge',
             category: 'misc',
-            author: 'tester',
             flag: 'flag{test}',
             points: { min: 100, max: 500 },
           },
@@ -933,7 +932,6 @@ describe('challenges service', () => {
       const body = await expectResponse(res, GoodChallengeUpdate)
       expect(body.data.name).toBe('New Name Only')
       expect(body.data.category).toBe(challenge.category)
-      expect(body.data.author).toBe(challenge.author)
       expect(body.data.description).toBe(challenge.description)
     })
   })

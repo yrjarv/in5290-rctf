@@ -15,9 +15,6 @@ export const GoodChallenges = response('goodChallenges', {
         'A small reverse engineering challenge.'
       ).check(z.describe('Markdown challenge description.')),
       category: example(z.string(), 'rev').check(z.describe('Category name.')),
-      author: example(z.string(), 'es3n1n').check(
-        z.describe('Author display name.')
-      ),
       files: z.array(
         z.object({
           name: example(z.string(), 'chall.zip').check(

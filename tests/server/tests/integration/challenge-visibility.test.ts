@@ -42,7 +42,6 @@ const insertChallenge = async (opts: {
     name: crypto.randomUUID(),
     description: crypto.randomUUID(),
     category: crypto.randomUUID(),
-    author: crypto.randomUUID(),
     files: [],
     flag,
     tiebreakEligible: true,

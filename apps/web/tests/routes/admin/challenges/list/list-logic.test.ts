@@ -15,7 +15,6 @@ function makeChallenge(
     name: overrides.id,
     description: '',
     category: 'misc',
-    author: '',
     files: [],
     points: { min: 100, max: 500 },
     flags: [],
@@ -104,19 +103,16 @@ describe('filterChallenges', () => {
       id: 'a',
       name: 'SQL Injection',
       category: 'web',
-      author: 'alice',
     }),
     makeChallenge({
       id: 'b',
       name: 'Baby Rev',
       category: 'reverse',
-      author: 'bob',
     }),
     makeChallenge({
       id: 'c',
       name: 'ROP Chain',
       category: 'pwn',
-      author: 'carol',
     }),
   ]
 
@@ -134,9 +130,6 @@ describe('filterChallenges', () => {
     ])
   })
 
-  test('matches on author', () => {
-    expect(filterChallenges(challenges, 'CAROL').map(c => c.id)).toEqual(['c'])
-  })
 })
 
 describe('accordionValue', () => {

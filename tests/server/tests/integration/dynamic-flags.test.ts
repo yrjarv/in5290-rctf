@@ -83,7 +83,6 @@ const createDynamicChallenge = async (
     name: crypto.randomUUID(),
     description: crypto.randomUUID(),
     category: crypto.randomUUID(),
-    author: crypto.randomUUID(),
     files: [],
     flags: [
       {
@@ -552,7 +551,6 @@ describe('admin dynamic flag configuration', () => {
           name: 'Undersized Dynamic Challenge',
           description: 'desc',
           category: 'misc',
-          author: 'tester',
           flags: [
             {
               provider: 'flags/dynamic',
@@ -593,7 +591,6 @@ describe('admin dynamic flag configuration', () => {
           name: 'Dynamic Challenge',
           description: 'desc',
           category: 'misc',
-          author: 'tester',
           flags: [
             {
               provider: 'flags/dynamic',

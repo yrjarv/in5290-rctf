@@ -56,7 +56,6 @@ const legacyBase = {
   name: 'legacy',
   description: '',
   category: 'misc',
-  author: 'test',
   files: [],
   points: { min: 100, max: 500 },
   tiebreakEligible: true,

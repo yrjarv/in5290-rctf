@@ -422,7 +422,6 @@ describe('Users - Profile With Solves', () => {
       name: 'Profile Test Challenge',
       description: 'Test',
       category: 'test',
-      author: 'Test',
       flag,
       points: { min: 100, max: 500 },
       tiebreakEligible: true,

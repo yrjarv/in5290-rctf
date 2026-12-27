@@ -33,7 +33,6 @@ function makeChallenge(
     name: overrides.id,
     description: '',
     category: 'misc',
-    author: 'author',
     files: [],
     points: { min: 100, max: 500 },
     flags: [],
@@ -333,7 +332,6 @@ describe('create-mode dirty matrix', () => {
   const triggers: Array<[string, ReturnType<typeof create>]> = [
     ['name', updateForm(create(createEditorState()), 'name', 'x')],
     ['category', updateForm(create(createEditorState()), 'category', 'x')],
-    ['author', updateForm(create(createEditorState()), 'author', 'x')],
     [
       'description',
       updateForm(create(createEditorState()), 'description', 'x'),

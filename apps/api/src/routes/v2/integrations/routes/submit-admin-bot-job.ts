@@ -108,11 +108,11 @@ integrationsGroup.route(
           SubmissionResult.INVALID_INPUT,
           adminBotDetails({
             field: name,
-            error: `Regex for input "${name}" is not valid, contact challenge author`,
+            error: `Regex for input "${name}" is not valid, contact an administrator`,
           })
         )
         return res.badAdminBotConfig({
-          error: `Regex for input "${name}" is not valid, contact challenge author`,
+          error: `Regex for input "${name}" is not valid, contact an administrator`,
         })
       }
     }

@@ -64,8 +64,7 @@ export function filterChallenges(
     }
     return (
       challenge.name.toLowerCase().includes(needle) ||
-      challenge.category.toLowerCase().includes(needle) ||
-      challenge.author.toLowerCase().includes(needle)
+      challenge.category.toLowerCase().includes(needle)
     )
   })
 }

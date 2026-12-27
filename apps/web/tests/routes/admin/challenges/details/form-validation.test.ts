@@ -19,7 +19,6 @@ function decayForm(overrides: Partial<EditorForm> = {}): EditorForm {
     ...defaultForm(),
     name: 'baby-rev',
     category: 'rev',
-    author: 'es3n1n',
     description: 'A gentle introduction.',
     flags: [{ provider: 'flags/static', config: { flag: 'rctf{baby_rev}' } }],
     ...overrides,
@@ -43,11 +42,10 @@ describe('formErrors', () => {
 
   test('trims required text fields', () => {
     const errors = formErrors(
-      decayForm({ name: '   ', category: '', author: ' ', description: '\t' })
+      decayForm({ name: '   ', category: '', description: '\t' })
     )
     expect(errors.name).toBeDefined()
     expect(errors.category).toBeDefined()
-    expect(errors.author).toBeDefined()
     expect(errors.description).toBeDefined()
   })
 
@@ -76,7 +74,7 @@ describe('formErrors', () => {
 })
 
 describe('tab invalid flags', () => {
-  test('details tab reflects name/category/author/description/flag', () => {
+  test('details tab reflects name/category/description/flag', () => {
     expect(detailsTabInvalid(formErrors(decayForm()))).toBe(false)
     expect(detailsTabInvalid(formErrors(decayForm({ name: '' })))).toBe(true)
     expect(detailsTabInvalid(formErrors(decayForm({ flags: [] })))).toBe(true)

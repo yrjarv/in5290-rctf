@@ -75,7 +75,6 @@ beforeAll(async () => {
       name: 'chall-x',
       description: '',
       category: 'misc',
-      author: '',
       files: [],
       points: { min: 100, max: 500 },
       flags: [],

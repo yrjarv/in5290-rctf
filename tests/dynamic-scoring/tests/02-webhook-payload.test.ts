@@ -31,7 +31,6 @@ describe('webhook payload validation', () => {
       name: 'decay-target',
       description: '',
       category: 'decay',
-      author: 'test',
       flag: 'flag{decay}',
       points: { min: 100, max: 500 },
     })

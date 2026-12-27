@@ -46,7 +46,6 @@ const insertChallenge = async () => {
       name: crypto.randomUUID(),
       description: crypto.randomUUID(),
       category: crypto.randomUUID(),
-      author: crypto.randomUUID(),
       files: [],
       flags: [
         { provider: 'flags/static', config: { flag: crypto.randomUUID() } },

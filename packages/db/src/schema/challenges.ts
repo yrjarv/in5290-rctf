@@ -71,7 +71,6 @@ export interface ChallengeData {
   name: string
   description: string
   category: string
-  author: string
   files: ChallengeFile[]
   points: ChallengePoints
   flags: FlagEntry[]

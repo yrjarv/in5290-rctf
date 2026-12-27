@@ -48,7 +48,6 @@
         <span data-part="category">{category} /</span>
         <span data-part="name">{challenge.name}</span>
       </item-title>
-      <span data-part="author">{challenge.author}</span>
     </item-main>
 
     {#if showsScore}
@@ -184,13 +183,6 @@
     color: var(--category-foreground-l0);
   }
 
-  [data-part='author'] {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: var(--category-foreground-l1);
-    opacity: 0.75;
-  }
 
   item-score {
     position: relative;

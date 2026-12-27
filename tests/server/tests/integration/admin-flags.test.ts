@@ -67,7 +67,6 @@ const baseData = {
   name: 'Flags Test',
   description: 'multi-flag admin test',
   category: 'misc',
-  author: 'tester',
   points: { min: 100, max: 500 },
 }
 

@@ -440,7 +440,6 @@ export interface ChallengeData {
   name: string
   description: string
   category: string
-  author: string
   flag: string
   points: { min: number; max: number }
   tiebreakEligible?: boolean

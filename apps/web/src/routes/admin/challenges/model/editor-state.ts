@@ -40,7 +40,6 @@ export type ScoringConfig =
 export interface EditorForm {
   name: string
   category: string
-  author: string
   description: string
   flags: EditorFlagEntry[]
   pointsMin: number
@@ -85,7 +84,6 @@ export function defaultForm(): EditorForm {
   return {
     name: '',
     category: '',
-    author: '',
     description: '',
     flags: [blankFlagEntry()],
     pointsMin: 50,
@@ -141,7 +139,6 @@ function seedForm(source: AdminChallenge | AdminChallengeDetail): EditorForm {
   return {
     name: source.name,
     category: source.category,
-    author: source.author,
     description: source.description,
     flags: source.flags,
     pointsMin: source.points.min,

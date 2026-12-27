@@ -17,7 +17,6 @@ export const AdminChallengeSchemaV2 = z.object({
     z.describe('Challenge description in Markdown.')
   ),
   category: example(z.string(), 'rev').check(z.describe('Challenge category.')),
-  author: example(z.string(), 'es3n1n').check(z.describe('Challenge author.')),
   files: z.array(ChallengeFileSchemaV2),
   points: ChallengePointsSchema,
   flags: example(z.array(FlagEntrySchema), [

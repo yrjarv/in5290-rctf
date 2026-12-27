@@ -46,9 +46,6 @@ export const UpdateChallengeRoute = defineRoute({
   body: z.object({
     data: z
       .object({
-        author: example(z.optional(z.string()), 'es3n1n').check(
-          z.describe('Challenge author.')
-        ),
         category: example(z.optional(z.string()), 'rev').check(
           z.describe('Challenge category.')
         ),

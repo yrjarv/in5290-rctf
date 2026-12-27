@@ -17,7 +17,6 @@ function isBlankFlagEntry(entry: EditorFlagEntry): boolean {
 export interface FormErrors {
   name?: string
   category?: string
-  author?: string
   description?: string
   flag?: string
   secret?: string
@@ -27,7 +26,6 @@ export function formErrors(form: EditorForm): FormErrors {
   const errors: FormErrors = {}
   if (form.name.trim() === '') errors.name = 'Name is required'
   if (form.category.trim() === '') errors.category = 'Category is required'
-  if (form.author.trim() === '') errors.author = 'Author is required'
   if (form.description.trim() === '') {
     errors.description = 'Description is required'
   }
@@ -49,7 +47,6 @@ export function detailsTabInvalid(errors: FormErrors): boolean {
   return Boolean(
     errors.name ||
     errors.category ||
-    errors.author ||
     errors.description ||
     errors.flag
   )
@@ -86,7 +83,6 @@ export function buildSavePayload(
     data: {
       name: form.name,
       category: form.category,
-      author: form.author,
       description: form.description,
       flags: isDynamic
         ? []

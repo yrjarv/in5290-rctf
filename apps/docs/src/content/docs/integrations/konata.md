@@ -163,7 +163,6 @@ Templates control the final challenge description and connection block. They use
 | `<red>challenge_description.ctfd</red>` | Description template used for CTFd. Receives `<red>endpoints_rendered</red>` already filled in by the CTFd endpoints template. |
 | `<red>endpoints_text.rctf</red>` | Endpoints template used when syncing to rCTF. The default renders a `> [!CONNECTION]{:md}` callout, which the rCTF frontend turns into a styled connection-info box. |
 | `<red>endpoints_text.ctfd</red>` | Endpoints template used when syncing to CTFd. The default is plain `socat`/`nc`/`ncat --ssl`/`http(s)` lines. |
-| `<red>ctfd_attribution</red>` | Suffix appended to the description on CTFd syncs (defaults to `**Author**: {{ challenge.author }}`). |
 
 rCTF and CTFd have separate description and endpoint templates, so either format can be changed independently. For compatibility with older configurations, a scalar `<red>challenge_description</red>` is still accepted and applied to both platforms.
 
@@ -209,13 +208,12 @@ When one file declares several challenges, the path seed gets a `/<index>` suffi
 
 ## Per-challenge config
 
-A challenge file declares one or more challenges and may include a `<red>deployment</red>` block. A static challenge needs only its category, name, author, description, and flag:
+A challenge file declares one or more challenges and may include a `<red>deployment</red>` block. A static challenge needs only its category, name, description, and flag:
 
 ```yaml title="misc/survey/kona.yaml"
 challenges:
   - category: misc
     name: Survey
-    author: SekaiCTF
     releaseTime: '2026-06-28T20:00:00Z'
     description: |
       This year we tried many new things compared to previous iterations, and we would love your feedback
@@ -240,7 +238,6 @@ challenges:
 | --- | --- |
 | `<red>category</red>` | Challenge category. |
 | `<red>name</red>` | Challenge name. |
-| `<red>author</red>` | Rendered into the default description template. |
 | `<red>description</red>` | Markdown description. Trimmed of leading/trailing whitespace before rendering. |
 | `<red>override_id</red>` | Pins the challenge ID instead of deriving it from the configured format. See [challenge_id_format](#challenge_id_format). |
 | `<red>tags</red>` | Free-form label list synced to both rCTF and CTFd. |
@@ -262,7 +259,6 @@ Use `<red>releaseTime</red>` / `<red>release_time</red>` when a challenge should
 challenges:
   - category: crypto
     name: needLe in a multivariate sekai
-    author: sceleri
     releaseTime: 2026-06-27T08:00:00Z
     flags:
       rctf: SEKAI{example}
@@ -295,7 +291,6 @@ challenges:
   - overrideId: game_minions-in-16k
     category: game
     name: Minions in 16k
-    author: mixy1
     scoring:
       rctf:
         kind: dynamic
@@ -519,7 +514,6 @@ For an instanced challenge, add `<red>instancerConfig</red>` / `<red>instancer_c
 challenges:
   - category: misc
     name: pwnable document fabricator
-    author: SekaiCTF
     description: |
       yep it's another web challenge.
     attachments:
@@ -605,7 +599,6 @@ Provide exactly one of `<red>code</red>` (inline source) or `<red>file</red>` (p
 challenges:
   - category: web
     name: '&lt;\w+'
-    author: claustra01
     adminBot:
       code: |
         import { Challenge } from '../src/types'

@@ -31,7 +31,6 @@ describe('mixed decay + dynamic scoring', () => {
       name: 'decay-mixed',
       description: '',
       category: 'mixed',
-      author: 'test',
       flag: 'flag{decay-mixed}',
       points: { min: 100, max: 500 },
     })

@@ -17,7 +17,6 @@ order: 4
   "data": {
     "name": "web demo",
     "category": "web",
-    "author": "organizers",
     "description": "Solve it.",
     "flags": [
       {
@@ -65,7 +64,6 @@ order: 4
   "data": {
     "name": "web demo",
     "category": "web",
-    "author": "organizers",
     "description": "Solve it.",
     "flag": "flag{example}",
     "points": {

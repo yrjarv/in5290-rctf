@@ -247,7 +247,6 @@ describe('admin submissions', () => {
         name: 'Dynamic Challenge',
         description: 'desc',
         category: 'misc',
-        author: 'tester',
         files: [],
         flags: [dynamicEntry],
         tiebreakEligible: true,
