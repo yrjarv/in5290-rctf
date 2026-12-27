@@ -14,6 +14,7 @@ aside: true
 | [Admin challenge detail](/api/admin/challenge-detail/) | `<route>GET /api/[v2,v1]/admin/challs/:id</route>` |
 | [Admin challenge solves](/api/admin/challenge-solves/) | `<route>GET /api/v2/admin/challs/:id/solves</route>` |
 | [Create or update challenge](/api/admin/challenge-update/) | `<route>PUT /api/[v2,v1]/admin/challs/:id</route>` |
+| [GitOps challenge sync](/api/admin/gitops-webhook/) | `<route>POST /api/v2/admin/gitops/webhook</route>` |
 | [Delete a solve](/api/admin/challenge-delete-solve/) | `<route>DELETE /api/v2/admin/challs/:challengeId/solves/:userId</route>` |
 | [Delete a challenge](/api/admin/challenge-delete/) | `<route>DELETE /api/v1/admin/challs/:id</route>` |
 | [Upload files](/api/admin/upload/) | `<route>POST /api/[v2,v1]/admin/upload</route>` |

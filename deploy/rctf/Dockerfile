@@ -68,7 +68,13 @@ RUN bun install \
 
 FROM runtime-base AS production
 
-RUN apk add --no-cache supervisor nginx nginx-mod-http-brotli su-exec \
+RUN apk add --no-cache \
+    supervisor \
+    nginx \
+    nginx-mod-http-brotli \
+    su-exec \
+    git \
+    openssh-client \
     && addgroup -g 1001 rctf \
     && adduser -S -D -H -G rctf -u 1001 -s /sbin/nologin rctf \
     && install -d -m 0755 -o rctf -g rctf /app/uploads

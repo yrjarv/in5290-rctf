@@ -37,6 +37,7 @@ import {
   GoodAdminExternalAuthClients,
   GoodAdminSettings,
   GoodAdminSettingsUpdate,
+  GoodGitOpsWebhook,
   GoodAdminSubmissions,
   GoodAdminUserDeleteV2,
   GoodAdminUsersV2,
@@ -89,6 +90,15 @@ export const GetAdminChallengesRouteV2 = defineRoute({
   badResponses: [BadPerms, BadToken],
   authRequired: true,
   permissions: Permissions.challsRead,
+})
+
+export const GitOpsWebhookRouteV2 = defineRoute({
+  path: '/v2/admin/gitops/webhook',
+  method: 'POST',
+  goodResponses: [GoodGitOpsWebhook],
+  badResponses: [BadPerms, BadToken],
+  authRequired: true,
+  permissions: Permissions.challsWrite,
 })
 
 const AdminUsersQuery = z.object({
